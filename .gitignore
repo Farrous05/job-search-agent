@@ -1,0 +1,17 @@
+cv/build/
+data/sponsors.csv
+data/logs/
+__pycache__/
+*.pyc
+.DS_Store
+cv/preview-*.png
+data/*
+!data/score_cache.json
+shortlist/*.html
+shortlist/preview.png
+config/ntfy_topic
+applications/*/cover_letter.log
+config/telegram.json
+config/page_token
+cv/build/cv-changes.pdf
+config/email.json

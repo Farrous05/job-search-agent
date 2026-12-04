@@ -1,0 +1,485 @@
+# Company job boards fetched by `python3 -m jobagent`.
+#
+# Each board token is the slug in the company's careers URL:
+#   greenhouse: job-boards.greenhouse.io/<token>       (API: boards-api.greenhouse.io/v1/boards/<token>/jobs)
+#   lever:      jobs.lever.co/<token>                  (API: api.lever.co/v0/postings/<token>)
+#   ashby:      jobs.ashbyhq.com/<token>               (API: api.ashbyhq.com/posting-api/job-board/<token>)
+#   workday:    <tenant>.wd<N>.myworkdayjobs.com/<site> (API: POST .../wday/cxs/<tenant>/<site>/jobs)
+#   smartrecruiters: jobs.smartrecruiters.com/<token>
+#   personio:   <token>.jobs.personio.com              (XML feed: <token>.jobs.personio.com/xml)
+#   recruitee:  <token>.recruitee.com                  (API: <token>.recruitee.com/api/offers/)
+#   teamtailor: <token>.teamtailor.com                 (RSS: <token>.teamtailor.com/jobs.rss)
+#   workable:   apply.workable.com/<token>             (API: apply.workable.com/api/v1/widget/accounts/<token>)
+#
+# verified = true means the board returned jobs in a live fetch (3 Nov 2026).
+# Unverified tokens are best guesses. After each run, data/source_status.json lists the boards
+# that failed (404 etc.). Fix or delete those entries.
+#
+# Companies with no public ATS feed (Jane Street, Bloomberg, Revolut, Two Sigma, PwC, Data Reply,
+# Tower, Squarepoint, Qube...) are under [[watch]] at the bottom. The Claude Code /job-run command
+# checks them with web search.
+
+[[board]]
+company = "Jane Street"
+ats = "janestreet"
+token = "janestreet"
+verified = true
+
+[[board]]
+company = "Hudson River Trading"
+ats = "greenhouse"
+token = "wehrtyou"
+verified = true
+
+[[board]]
+company = "IMC"
+ats = "greenhouse"
+token = "imc"
+verified = true
+
+[[board]]
+company = "XTX Markets"
+ats = "greenhouse"
+token = "xtxmarketstechnologies"
+verified = true
+
+[[board]]
+company = "DRW"
+ats = "greenhouse"
+token = "drweng"
+verified = true
+
+[[board]]
+company = "DRW"
+ats = "greenhouse"
+token = "drwuniversityjobs"
+verified = true
+
+[[board]]
+company = "Graphcore"
+ats = "greenhouse"
+token = "graphcore"
+verified = true
+
+[[board]]
+company = "Optiver"
+ats = "greenhouse"
+token = "optiverus"
+verified = true
+
+[[board]]
+company = "Anthropic"
+ats = "greenhouse"
+token = "anthropic"
+verified = true
+
+[[board]]
+company = "Isomorphic Labs"
+ats = "greenhouse"
+token = "isomorphiclabs"
+verified = true
+
+[[board]]
+company = "Databricks"
+ats = "greenhouse"
+token = "databricks"
+verified = true
+
+[[board]]
+company = "Stripe"
+ats = "greenhouse"
+token = "stripe"
+verified = true
+
+[[board]]
+company = "Monzo"
+ats = "greenhouse"
+token = "monzo"
+verified = true
+
+[[board]]
+company = "Cloudflare"
+ats = "greenhouse"
+token = "cloudflare"
+verified = true
+
+[[board]]
+company = "Datadog"
+ats = "greenhouse"
+token = "datadog"
+verified = true
+
+[[board]]
+company = "Wayve"
+ats = "ashby"
+token = "wayve"
+verified = true
+
+[[board]]
+company = "Helsing"
+ats = "greenhouse"
+token = "helsing"
+verified = true
+
+[[board]]
+company = "Jump Trading"
+ats = "greenhouse"
+token = "jumptrading"
+verified = true
+
+[[board]]
+company = "Palantir"
+ats = "lever"
+token = "palantir"
+verified = true
+
+[[board]]
+company = "Spotify"
+ats = "lever"
+token = "spotify"
+verified = true
+
+[[board]]
+company = "ElevenLabs"
+ats = "ashby"
+token = "elevenlabs"
+verified = true
+
+[[board]]
+company = "OpenAI"
+ats = "ashby"
+token = "openai"
+verified = true
+
+[[board]]
+company = "Cohere"
+ats = "ashby"
+token = "cohere"
+verified = true
+
+[[board]]
+company = "Synthesia"
+ats = "ashby"
+token = "synthesia"
+verified = true
+
+[[board]]
+company = "NVIDIA"
+ats = "workday"
+token = "nvidia"
+host = "nvidia.wd5.myworkdayjobs.com"
+site = "NVIDIAExternalCareerSite"
+search = "graduate"
+verified = true
+
+# --- European employers (added 3 Nov 2026, all returned jobs in a live fetch) ---
+
+[[board]]
+company = "Adyen"
+ats = "greenhouse"
+token = "adyen"
+verified = true
+
+[[board]]
+company = "Celonis"
+ats = "greenhouse"
+token = "celonis"
+verified = true
+
+[[board]]
+company = "N26"
+ats = "greenhouse"
+token = "n26"
+verified = true
+
+[[board]]
+company = "Dataiku"
+ats = "greenhouse"
+token = "dataiku"
+verified = true
+
+[[board]]
+company = "Flow Traders"
+ats = "greenhouse"
+token = "flowtraders"
+verified = true
+
+[[board]]
+company = "Mirakl"
+ats = "greenhouse"
+token = "mirakl"
+verified = true
+
+[[board]]
+company = "GetYourGuide"
+ats = "greenhouse"
+token = "getyourguide"
+verified = true
+
+[[board]]
+company = "Wolt"
+ats = "greenhouse"
+token = "wolt"
+verified = true
+
+[[board]]
+company = "Contentsquare"
+ats = "lever"
+token = "contentsquare"
+verified = true
+
+[[board]]
+company = "Mollie"
+ats = "ashby"
+token = "mollie"
+verified = true
+
+[[board]]
+company = "DeepL"
+ats = "ashby"
+token = "deepl"
+verified = true
+
+[[board]]
+company = "Poolside"
+ats = "ashby"
+token = "poolside"
+verified = true
+
+[[board]]
+company = "Back Market"
+ats = "ashby"
+token = "backmarket"
+verified = true
+
+[[board]]
+company = "n8n"
+ats = "ashby"
+token = "n8n"
+verified = true
+
+[[board]]
+company = "Photoroom"
+ats = "ashby"
+token = "photoroom"
+verified = true
+
+[[board]]
+company = "Doctolib"
+ats = "ashby"
+token = "doctolib"
+verified = true
+
+[[board]]
+company = "Qonto"
+ats = "ashby"
+token = "qonto"
+verified = true
+
+[[board]]
+company = "Alan"
+ats = "ashby"
+token = "alan"
+verified = true
+
+# ---------------------------------------------------------------------------
+# No public ATS feed: checked by Claude in /job-run with WebSearch/WebFetch.
+# ---------------------------------------------------------------------------
+
+# EU boards on Personio / Recruitee / Teamtailor / Workable. More are found automatically each run
+# (config/discovered_boards.json).
+[[board]]
+company = "Hugging Face"
+ats = "workable"
+token = "huggingface"
+verified = false
+
+[[board]]
+company = "Merantix"
+ats = "personio"
+token = "merantix"
+verified = true
+
+[[board]]
+company = "Aignostics"
+ats = "personio"
+token = "aignostics"
+verified = true
+
+
+# Gulf (UAE / Saudi Arabia)
+[[board]]
+company = "Careem"
+ats = "greenhouse"
+token = "careem"
+verified = true
+
+[[board]]
+company = "Tamara"
+ats = "greenhouse"
+token = "tamara"
+verified = true
+
+[[board]]
+company = "Ziina"
+ats = "ashby"
+token = "ziina"
+verified = true
+
+[[watch]]
+company = "Revolut"
+url = "https://www.revolut.com/careers/"
+query = "Revolut Graduate Programme 2027"
+
+[[watch]]
+company = "Bloomberg"
+url = "https://www.bloomberg.com/company/careers/"
+query = "Bloomberg 2027 software engineer London OR Dublin"
+
+[[watch]]
+company = "Two Sigma"
+url = "https://careers.twosigma.com/"
+query = "Two Sigma campus hire London 2027"
+
+[[watch]]
+company = "Squarepoint"
+url = "https://www.squarepoint-capital.com/careers"
+query = "Squarepoint graduate 2027 London"
+
+[[watch]]
+company = "Qube Research & Technologies"
+url = "https://www.qube-rt.com/careers/"
+query = "QRT Qube 2027 graduate London"
+
+[[watch]]
+company = "Tower Research Capital"
+url = "https://www.tower-research.com/open-positions"
+query = "Tower Research graduate 2027 London"
+
+[[watch]]
+company = "Citadel"
+url = "https://www.citadel.com/careers/open-opportunities/"
+query = "Citadel OR Citadel Securities London 2027 graduate"
+
+[[watch]]
+company = "PwC"
+url = "https://www.pwc.co.uk/careers/early-careers.html"
+query = "PwC Graduate Technology and AI 2027"
+
+[[watch]]
+company = "Data Reply"
+url = "https://www.reply.com/en/careers"
+query = "Data Reply UK graduate 2027"
+
+[[watch]]
+company = "Hugging Face"
+url = "https://apply.workable.com/huggingface/"
+query = "Hugging Face junior OR new grad machine learning Paris"
+
+[[watch]]
+company = "UK graduate boards"
+url = "https://www.gradcracker.com/search/computing-technology/ai-machine-learning-graduate-jobs-in-london-and-south-east"
+query = "graduate machine learning 2027 London site:gradcracker.com OR site:brightnetwork.co.uk OR site:targetjobs.co.uk"
+
+[[watch]]
+company = "Google DeepMind"
+url = "https://deepmind.google/about/careers/"
+query = "Google DeepMind London graduate OR new grad OR student researcher 2027"
+
+[[watch]]
+company = "G-Research"
+url = "https://www.gresearch.com/join-us/"
+query = "G-Research graduate 2027 London"
+
+[[watch]]
+company = "Mistral AI"
+url = "https://mistral.ai/careers"
+query = "Mistral AI new grad OR junior Paris 2027"
+
+[[watch]]
+company = "Booking.com"
+url = "https://jobs.booking.com/booking/jobs"
+query = "Booking.com graduate OR junior machine learning OR software engineer Amsterdam 2027"
+
+[[watch]]
+company = "Zalando"
+url = "https://jobs.zalando.com/en/jobs"
+query = "Zalando graduate OR junior machine learning OR data scientist Berlin 2027"
+
+[[watch]]
+company = "SAP"
+url = "https://jobs.sap.com/"
+query = "SAP graduate OR iXp OR early talent AI engineer Germany 2027"
+
+[[watch]]
+company = "Criteo"
+url = "https://careers.criteo.com/"
+query = "Criteo junior OR graduate machine learning engineer Paris 2027"
+
+[[watch]]
+company = "ASML"
+url = "https://www.asml.com/en/careers"
+query = "ASML graduate machine learning OR software engineer Eindhoven 2027"
+
+# ---------------------------------------------------------------------------
+# Name fixes for aggregator data, and recruiter / job-board names (their ads are flagged,
+# because the real employer is often hidden).
+# ---------------------------------------------------------------------------
+[aliases]
+wehrtyou = "Hudson River Trading"
+"hudson river trading llc" = "Hudson River Trading"
+optiverus = "Optiver"
+drweng = "DRW"
+drwuniversityjobs = "DRW"
+xtxmarketstechnologies = "XTX Markets"
+"graphcore early careers" = "Graphcore"
+"imc trading" = "IMC"
+pwc = "PwC"
+"pwc, pricewaterhousecoopers" = "PwC"
+
+[recruiters]
+names = ["efinancialcareers", "harnham", "oakwell hampton", "hays", "michael page", "robert walters",
+              "robert half", "jobgether", "whatjobs", "huntress", "hirewell", "randstad", "adecco",
+              "reed specialist", "recruitment", "talent solutions", "staffing", "headhunt",
+              "job wrapping", "welcome to the jungle", "jobteaser"]
+
+# Company boards found automatically (from roles that passed your filters) are kept in
+# config/discovered_boards.json and fetched every run. Board slugs listed here are never added.
+[discovery]
+skip = ["artefactjobs", "artefactlinkedin"]
+
+# Gulf companies without a readable job board (checked by web search in /job-run)
+[[watch]]
+company = "G42"
+url = "https://www.g42.ai/careers"
+query = "G42 Abu Dhabi graduate machine learning engineer 2027"
+
+[[watch]]
+company = "Technology Innovation Institute"
+url = "https://www.tii.ae/careers"
+query = "Technology Innovation Institute TII Abu Dhabi AI engineer graduate"
+
+[[watch]]
+company = "MBZUAI"
+url = "https://mbzuai.ac.ae/careers/"
+query = "MBZUAI research engineer machine learning job"
+
+[[watch]]
+company = "ADIA"
+url = "https://www.adia.ae/en/careers"
+query = "ADIA graduate quantitative analyst programme"
+
+[[watch]]
+company = "Saudi Aramco"
+url = "https://www.aramco.com/en/careers"
+query = "Aramco data scientist AI graduate Dhahran Riyadh"
+
+[[watch]]
+company = "noon"
+url = "https://www.noon.com/careers"
+query = "noon Dubai software engineer graduate machine learning"
+
+[[watch]]
+company = "Tabby"
+url = "https://tabby.ai/en-AE/careers"
+query = "Tabby Dubai Riyadh junior machine learning engineer"

@@ -1,0 +1,794 @@
+{
+ "ashby:abound": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Abound",
+  "fails": 0,
+  "first_role": "Junior Software Engineer",
+  "token": "abound"
+ },
+ "ashby:almedia": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Almedia",
+  "fails": 0,
+  "first_role": "Junior Data Scientist",
+  "token": "almedia"
+ },
+ "ashby:alta-ares": {
+  "added": "2026-11-06",
+  "ats": "ashby",
+  "company": "Alta Ares",
+  "fails": 0,
+  "first_role": "ML Engineer - Internship",
+  "token": "alta-ares"
+ },
+ "ashby:edited": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "EDITED",
+  "fails": 0,
+  "first_role": "Junior Data Scientist",
+  "token": "edited"
+ },
+ "ashby:harmattan-ai": {
+  "added": "2026-11-19",
+  "ats": "ashby",
+  "company": "Harmattan AI",
+  "fails": 0,
+  "first_role": "Machine Learning Engineer Intern - Computer Vision",
+  "token": "harmattan-ai"
+ },
+ "ashby:harmonic-security-inc": {
+  "added": "2026-11-17",
+  "ats": "ashby",
+  "company": "Harmonic Security",
+  "fails": 0,
+  "first_role": "AI Platform Engineer",
+  "token": "harmonic-security-inc"
+ },
+ "ashby:lyceum": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Lyceum",
+  "fails": 0,
+  "first_role": "Forward Deployed Engineer \u2013 AI Inference (Intern)",
+  "token": "lyceum"
+ },
+ "ashby:marshmallow": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Marshmallow",
+  "fails": 0,
+  "first_role": "Junior Pricing Data Scientist",
+  "token": "marshmallow"
+ },
+ "ashby:meetdavis": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Davis AI",
+  "fails": 0,
+  "first_role": "AI Engineer Intern",
+  "token": "meetdavis"
+ },
+ "ashby:mistral.ai": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Mistral AI",
+  "fails": 0,
+  "first_role": "Applied AI, Forward Deployed Machine Learning Engineer - (Internship)",
+  "token": "mistral.ai"
+ },
+ "ashby:neuphonic": {
+  "added": "2026-11-23",
+  "ats": "ashby",
+  "company": "Neuphonic",
+  "fails": 0,
+  "first_role": "Machine Learning Researcher",
+  "token": "neuphonic"
+ },
+ "ashby:perplexity": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Perplexity AI",
+  "fails": 0,
+  "first_role": "Machine Learning Research Engineer Internship",
+  "token": "perplexity"
+ },
+ "ashby:pinely": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "pinely",
+  "fails": 0,
+  "first_role": "Machine Learning Researcher (Intern)",
+  "token": "pinely"
+ },
+ "ashby:quantumdiamonds": {
+  "added": "2026-11-18",
+  "ats": "ashby",
+  "company": "QuantumDiamonds",
+  "fails": 0,
+  "first_role": "Research Software Engineering Intern (f/m/d)",
+  "token": "quantumdiamonds"
+ },
+ "ashby:revelrobotics": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Revel Robotics",
+  "fails": 0,
+  "first_role": "Computer Vision Engineer",
+  "token": "revelrobotics"
+ },
+ "ashby:snowflake": {
+  "added": "2026-11-04",
+  "ats": "ashby",
+  "company": "Snowflake",
+  "fails": 0,
+  "first_role": "Software Engineer Intern AI/ML - Warsaw (2027)",
+  "token": "snowflake"
+ },
+ "ashby:statista": {
+  "added": "2026-11-12",
+  "ats": "ashby",
+  "company": "Statista",
+  "fails": 0,
+  "first_role": "Junior Software Developer - Python & Web Applications (m/f/d)",
+  "token": "statista"
+ },
+ "ashby:taktile": {
+  "added": "2026-11-17",
+  "ats": "ashby",
+  "company": "Taktile",
+  "fails": 0,
+  "first_role": "Software Engineer Intern",
+  "token": "taktile"
+ },
+ "greenhouse:aircallioinc": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Aircall.io, Inc.",
+  "fails": 0,
+  "first_role": "Software Engineer \u2013 Professional Practice Contract",
+  "token": "aircallioinc"
+ },
+ "greenhouse:andurilindustries": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Anduril Industries",
+  "fails": 0,
+  "first_role": "2027 Early Career Software Engineer",
+  "token": "andurilindustries"
+ },
+ "greenhouse:artefact": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Artefact",
+  "fails": 0,
+  "first_role": "R&D Intern - Fairness in Deep Learning - Paris",
+  "token": "artefact"
+ },
+ "greenhouse:buynomics": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Buynomics",
+  "fails": 0,
+  "first_role": "Junior Data Scientist - Commercial Excellence (m/f/d)",
+  "token": "buynomics"
+ },
+ "greenhouse:catapultsports": {
+  "added": "2026-11-17",
+  "ats": "greenhouse",
+  "company": "Catapult Sports",
+  "fails": 0,
+  "first_role": "Graduate Software Engineer",
+  "token": "catapultsports"
+ },
+ "greenhouse:deliveroo": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Deliveroo",
+  "fails": 0,
+  "first_role": "Software Engineer, New Grad",
+  "token": "deliveroo"
+ },
+ "greenhouse:dvtrading": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "DV Trading",
+  "fails": 0,
+  "first_role": "Graduate Software Engineer (DV Commodities)",
+  "token": "dvtrading"
+ },
+ "greenhouse:elwoodtechnologies": {
+  "added": "2026-11-17",
+  "ats": "greenhouse",
+  "company": "Elwood Technologies LLP",
+  "fails": 0,
+  "first_role": "Graduate Software Engineer Backend",
+  "token": "elwoodtechnologies"
+ },
+ "greenhouse:fanaticsfbg": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Fanatics Betting & Gaming",
+  "fails": 0,
+  "first_role": "Data Scientist I",
+  "token": "fanaticsfbg"
+ },
+ "greenhouse:globalizationpartners": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Globalization Partners",
+  "fails": 0,
+  "first_role": "AI Engineer I",
+  "token": "globalizationpartners"
+ },
+ "greenhouse:hrwallingford": {
+  "added": "2026-11-20",
+  "ats": "greenhouse",
+  "company": "HR Wallingford",
+  "fails": 0,
+  "first_role": "Graduate Software Developer",
+  "token": "hrwallingford"
+ },
+ "greenhouse:knowbe4": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "KnowBe4",
+  "fails": 0,
+  "first_role": "Graduate Cybersecurity Threat Researcher (Position located in Cheltenham, United Kingdom)",
+  "token": "knowbe4"
+ },
+ "greenhouse:liberis": {
+  "added": "2026-11-17",
+  "ats": "greenhouse",
+  "company": "Liberis Ltd",
+  "fails": 0,
+  "first_role": "Junior Data Scientist",
+  "token": "liberis"
+ },
+ "greenhouse:mangroup": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Man Group",
+  "fails": 0,
+  "first_role": "Quantitative Developer - Systematic",
+  "token": "mangroup"
+ },
+ "greenhouse:quberesearchandtechnologies": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Qube Research & Technologies",
+  "fails": 0,
+  "first_role": "2027 - Internship, Business Data Analytics",
+  "token": "quberesearchandtechnologies"
+ },
+ "greenhouse:scaleai": {
+  "added": "2026-11-17",
+  "ats": "greenhouse",
+  "company": "Scale AI",
+  "fails": 0,
+  "first_role": "Software Engineer (New Grad)",
+  "token": "scaleai"
+ },
+ "greenhouse:shifttechnology": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Shift Technology",
+  "fails": 0,
+  "first_role": "Data scientist Internship (6 months)",
+  "token": "shifttechnology"
+ },
+ "greenhouse:skdse": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "STARK",
+  "fails": 0,
+  "first_role": "Junior Software Engineer \u2013 Robotics Swarming (All Genders)",
+  "token": "skdse"
+ },
+ "greenhouse:smartlyio": {
+  "added": "2026-11-13",
+  "ats": "greenhouse",
+  "company": "Smartly",
+  "fails": 0,
+  "first_role": "Smartly Launchpad 2027 (Software Engineer, Developer Platform)",
+  "token": "smartlyio"
+ },
+ "greenhouse:veeamsoftware": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "Veeam",
+  "fails": 0,
+  "first_role": "Junior Software Developer InTest  (JavaScript)",
+  "token": "veeamsoftware"
+ },
+ "greenhouse:vml-the-cocktail": {
+  "added": "2026-11-04",
+  "ats": "greenhouse",
+  "company": "VML The Cocktail",
+  "fails": 0,
+  "first_role": "AI Engineer Internship | November 2026",
+  "token": "vml-the-cocktail"
+ },
+ "lever:cartrawler": {
+  "added": "2026-11-04",
+  "ats": "lever",
+  "company": "CarTrawler",
+  "fails": 0,
+  "first_role": "Machine Learning Engineer",
+  "token": "cartrawler"
+ },
+ "lever:dnb": {
+  "added": "2026-11-05",
+  "ats": "lever",
+  "company": "dun bradstreet",
+  "fails": 0,
+  "first_role": "AI Engineer (R-20123)",
+  "token": "dnb"
+ },
+ "lever:gravisrobotics": {
+  "added": "2026-11-12",
+  "ats": "lever",
+  "company": "Gravis Robotics",
+  "fails": 0,
+  "first_role": "Software Engineer Intern - Robotics Platform",
+  "token": "gravisrobotics"
+ },
+ "lever:malt": {
+  "added": "2026-11-20",
+  "ats": "lever",
+  "company": "Malt",
+  "fails": 0,
+  "first_role": "Machine Learning Engineer Intern",
+  "token": "malt"
+ },
+ "lever:masterborn-2": {
+  "added": "2026-11-10",
+  "ats": "lever",
+  "company": "MasterBorn",
+  "fails": 0,
+  "first_role": "Junior Backend Developer (Python)",
+  "token": "masterborn-2"
+ },
+ "lever:pigment": {
+  "added": "2026-11-04",
+  "ats": "lever",
+  "company": "Pigment",
+  "fails": 0,
+  "first_role": "Data Scientist Internship",
+  "token": "pigment"
+ },
+ "lever:raidium": {
+  "added": "2026-11-06",
+  "ats": "lever",
+  "company": "Raidium",
+  "fails": 0,
+  "first_role": "Machine Learning Research Intern - Foundation Models for Radiology",
+  "token": "raidium"
+ },
+ "lever:safran-ai": {
+  "added": "2026-11-06",
+  "ats": "lever",
+  "company": "Safran.AI (ex-Preligens)",
+  "fails": 0,
+  "first_role": "Stage - Deep Learning Scientist (H/F)",
+  "token": "safran-ai"
+ },
+ "lever:scaleway": {
+  "added": "2026-11-18",
+  "ats": "lever",
+  "company": "Scaleway",
+  "fails": 0,
+  "first_role": "R&D Intern - Machine learning",
+  "token": "scaleway"
+ },
+ "lever:scality": {
+  "added": "2026-11-21",
+  "ats": "lever",
+  "company": "Scality",
+  "fails": 0,
+  "first_role": "Intern AI Researcher: Anomaly Detection for Predictive Maintenance in Distributed Storage",
+  "token": "scality"
+ },
+ "lever:sonarsource": {
+  "added": "2026-11-04",
+  "ats": "lever",
+  "company": "Sonar Source",
+  "fails": 0,
+  "first_role": "Junior Software Engineer (Java)",
+  "token": "sonarsource"
+ },
+ "lever:theodo": {
+  "added": "2026-11-04",
+  "ats": "lever",
+  "company": "Theodo Data & AI",
+  "fails": 0,
+  "first_role": "Data & AI Engineer - stage de fin d'\u00e9tudes - Paris - Theodo Data & IA",
+  "token": "theodo"
+ },
+ "personio:accurids-gmbh": {
+  "added": "2026-11-17",
+  "ats": "personio",
+  "company": "Accurids",
+  "fails": 0,
+  "first_role": "(Junior) Data Engineer | Knowledge Graphs & Pharma Data (f/m/d)",
+  "token": "accurids-gmbh"
+ },
+ "personio:cleopatra-enterprise": {
+  "added": "2026-11-04",
+  "ats": "personio",
+  "company": "Cleopatra Enterprise",
+  "fails": 0,
+  "first_role": "Junior Software Engineer",
+  "token": "cleopatra-enterprise"
+ },
+ "personio:htgf": {
+  "added": "2026-11-04",
+  "ats": "personio",
+  "company": "High-Tech Gr\u00fcnderfonds",
+  "fails": 0,
+  "first_role": "Junior AI Engineer (m/w/d)",
+  "token": "htgf"
+ },
+ "personio:lennertz": {
+  "added": "2026-11-14",
+  "ats": "personio",
+  "company": "lennertz",
+  "fails": 0,
+  "first_role": "AI Engineer - Transformation (Graduate m/w/d)",
+  "token": "lennertz"
+ },
+ "personio:reeeliance": {
+  "added": "2026-11-04",
+  "ats": "personio",
+  "company": "reeeliance",
+  "fails": 0,
+  "first_role": "Junior Data Engineer",
+  "token": "reeeliance"
+ },
+ "personio:relu": {
+  "added": "2026-11-08",
+  "ats": "personio",
+  "company": "Relu",
+  "fails": 0,
+  "first_role": "AI Engineer - Intern",
+  "token": "relu"
+ },
+ "personio:schickler": {
+  "added": "2026-11-04",
+  "ats": "personio",
+  "company": "Highberg",
+  "fails": 0,
+  "first_role": "Werkstudent:in (m/w/d) im AI & Data Engineering",
+  "token": "schickler"
+ },
+ "recruitee:avisia": {
+  "added": "2026-11-04",
+  "ats": "recruitee",
+  "company": "Avisia",
+  "fails": 0,
+  "first_role": "Stage de fin d'\u00e9tudes - Data Analyst / Scientist H/F - Paris",
+  "token": "avisia"
+ },
+ "recruitee:cityscience": {
+  "added": "2026-11-04",
+  "ats": "recruitee",
+  "company": "City Science",
+  "fails": 0,
+  "first_role": "Graduate Software Developer",
+  "token": "cityscience"
+ },
+ "recruitee:helloprint": {
+  "added": "2026-11-05",
+  "ats": "recruitee",
+  "company": "helloprint",
+  "fails": 0,
+  "first_role": "AI Engineer l Young Talent Program",
+  "token": "helloprint"
+ },
+ "recruitee:hemeriagroup": {
+  "added": "2026-11-13",
+  "ats": "recruitee",
+  "company": "hemeriagroup",
+  "fails": 0,
+  "first_role": "Stage: \u00c9valuation et int\u00e9gration d\u2019algorithmes de d\u00e9tection et suivi d\u2019objets par deep learning (F/H)",
+  "token": "hemeriagroup"
+ },
+ "recruitee:kentergroendus": {
+  "added": "2026-11-22",
+  "ats": "recruitee",
+  "company": "Kenter Groendus",
+  "fails": 0,
+  "first_role": "Junior Data Scientist Energy",
+  "token": "kentergroendus"
+ },
+ "recruitee:machinelearningreply": {
+  "added": "2026-11-04",
+  "ats": "recruitee",
+  "company": "Machine Learning Reply",
+  "fails": 0,
+  "first_role": "Junior AI Application Engineer \u2013 AI Products (LLM & RAG) (m/f/d)",
+  "token": "machinelearningreply"
+ },
+ "recruitee:upfront": {
+  "added": "2026-11-22",
+  "ats": "recruitee",
+  "company": "Upfront",
+  "fails": 0,
+  "first_role": "Afstudeerstage MSc: Computer Vision",
+  "token": "upfront"
+ },
+ "recruitee:veneficusbv": {
+  "added": "2026-11-04",
+  "ats": "recruitee",
+  "company": "Veneficus B.V.",
+  "fails": 0,
+  "first_role": "Junior Data Scientist",
+  "token": "veneficusbv"
+ },
+ "recruitee:xebiacareers": {
+  "added": "2026-11-05",
+  "ats": "recruitee",
+  "company": "xebiacareers",
+  "fails": 0,
+  "first_role": "AI Engineer - Cross skilling program",
+  "token": "xebiacareers"
+ },
+ "smartrecruiters:360work": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "360WORK",
+  "fails": 0,
+  "first_role": "Graduate Software Developer",
+  "token": "360WORK"
+ },
+ "smartrecruiters:alten": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "ALTEN",
+  "fails": 0,
+  "first_role": "Stage Innovation : Ing\u00e9nieur Computer Vision / Deep Learning",
+  "token": "ALTEN"
+ },
+ "smartrecruiters:aristanetworks": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Arista",
+  "fails": 0,
+  "first_role": "Software Engineer Graduate 2026/2027",
+  "token": "AristaNetworks"
+ },
+ "smartrecruiters:asos": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "asos",
+  "fails": 0,
+  "first_role": "Associate Data Engineer",
+  "token": "ASOS"
+ },
+ "smartrecruiters:bet3651": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Bet3651",
+  "fails": 0,
+  "first_role": "Software Engineer, SRE",
+  "token": "Bet3651"
+ },
+ "smartrecruiters:cern": {
+  "added": "2026-11-08",
+  "ats": "smartrecruiters",
+  "company": "CERN",
+  "fails": 0,
+  "first_role": "Software Engineer for CERNBox (IT-SD-GSS-2026-174-GRAP)",
+  "token": "CERN"
+ },
+ "smartrecruiters:constanterphilanthropyservices": {
+  "added": "2026-11-09",
+  "ats": "smartrecruiters",
+  "company": "Constanter",
+  "fails": 0,
+  "first_role": "Prompt Engineer and AI Solutions Intern",
+  "token": "ConstanterPhilanthropyServices"
+ },
+ "smartrecruiters:cordicltd": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Cordic Ltd",
+  "fails": 0,
+  "first_role": "Junior Software Engineer",
+  "token": "CordicLtd"
+ },
+ "smartrecruiters:deliveryhero": {
+  "added": "2026-11-17",
+  "ats": "smartrecruiters",
+  "company": "Delivery Hero",
+  "fails": 0,
+  "first_role": "Junior Backend Engineer",
+  "token": "DeliveryHero"
+ },
+ "smartrecruiters:deltaelectronics": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Delta Electronics",
+  "fails": 0,
+  "first_role": "Junior Software Developer for C# (m/w/d)",
+  "token": "DeltaElectronics"
+ },
+ "smartrecruiters:devoteam": {
+  "added": "2026-11-11",
+  "ats": "smartrecruiters",
+  "company": "Devoteam",
+  "fails": 0,
+  "first_role": "(Junior) Software Developer \u2013 Compilerbau & TTCN-3 (m/w/d)",
+  "token": "Devoteam"
+ },
+ "smartrecruiters:iliad-free": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "iliad-free",
+  "fails": 0,
+  "first_role": "Stage - AI Engineer LLM - Paris -  H/F",
+  "token": "Iliad-Free"
+ },
+ "smartrecruiters:labelium": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "M13h",
+  "fails": 0,
+  "first_role": "Stage FE - Data Scientist / Analytics Engineer (H-F)",
+  "token": "Labelium"
+ },
+ "smartrecruiters:netcompany1": {
+  "added": "2026-11-10",
+  "ats": "smartrecruiters",
+  "company": "Netcompany1",
+  "fails": 0,
+  "first_role": "Data Engineer",
+  "token": "Netcompany1"
+ },
+ "smartrecruiters:rexel1": {
+  "added": "2026-11-06",
+  "ats": "smartrecruiters",
+  "company": "Rexel France",
+  "fails": 0,
+  "first_role": "Stage - Data Scientist (H/F)",
+  "token": "REXEL1"
+ },
+ "smartrecruiters:sapitbusinesssysteme": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "SAPITBusinessSysteme",
+  "fails": 0,
+  "first_role": "(Junior) Data Engineer - Integration & AI",
+  "token": "SAPITBusinessSysteme"
+ },
+ "smartrecruiters:sia": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Sia",
+  "fails": 0,
+  "first_role": "Junior Software Engineer",
+  "token": "Sia"
+ },
+ "smartrecruiters:sigmasoftware2": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Sigma Software",
+  "fails": 0,
+  "first_role": "Data Engineer (DATABRICKS / PYSPARK)",
+  "token": "SigmaSoftware2"
+ },
+ "smartrecruiters:sixt": {
+  "added": "2026-11-09",
+  "ats": "smartrecruiters",
+  "company": "SIXT",
+  "fails": 0,
+  "first_role": "Praktikum als Applied AI Engineer (m/w/d)",
+  "token": "SIXT"
+ },
+ "smartrecruiters:soprasteria1": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "SopraSteria1",
+  "fails": 0,
+  "first_role": "Data Engineer for Live Intelligence (m/w/d)",
+  "token": "SopraSteria1"
+ },
+ "smartrecruiters:sportradar": {
+  "added": "2026-11-14",
+  "ats": "smartrecruiters",
+  "company": "Sportradar",
+  "fails": 0,
+  "first_role": "Forward Deployed AI Engineer (m/f/d)",
+  "token": "Sportradar"
+ },
+ "smartrecruiters:tieto2": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "tieto2",
+  "fails": 0,
+  "first_role": "Junior Software Engineer - Tieto Tech Consulting (m/f/d)",
+  "token": "Tieto2"
+ },
+ "smartrecruiters:ubisoft2": {
+  "added": "2026-11-04",
+  "ats": "smartrecruiters",
+  "company": "Ubisoft",
+  "fails": 0,
+  "first_role": "Data Scientist Assistant - Stage (6 mois) Mars 2027 (F/H/NB)",
+  "token": "Ubisoft2"
+ },
+ "smartrecruiters:veoliaenvironnementsa": {
+  "added": "2026-11-18",
+  "ats": "smartrecruiters",
+  "company": "Veolia",
+  "fails": 0,
+  "first_role": "Data Analyst / Data Scientist Junior",
+  "token": "VeoliaEnvironnementSA"
+ },
+ "teamtailor:afterdata": {
+  "added": "2026-11-04",
+  "ats": "teamtailor",
+  "company": "Afterdata",
+  "fails": 0,
+  "first_role": "Stage / Alternance - Data scientist - D\u00e9veloppeur(se) Python | Fintech",
+  "token": "afterdata"
+ },
+ "teamtailor:axiansenterprise": {
+  "added": "2026-11-04",
+  "ats": "teamtailor",
+  "company": "Axians Portugal Group",
+  "fails": 0,
+  "first_role": "Junior Software &amp; AI Engineer",
+  "token": "axiansenterprise"
+ },
+ "teamtailor:indefi": {
+  "added": "2026-11-04",
+  "ats": "teamtailor",
+  "company": "Indefi",
+  "fails": 0,
+  "first_role": "Data Scientist Intern - Corporate Strategy - Paris F/H",
+  "token": "indefi"
+ },
+ "teamtailor:manomotion": {
+  "added": "2026-11-04",
+  "ats": "teamtailor",
+  "company": "ManoMotion",
+  "fails": 0,
+  "first_role": "Internship/Master thesis project in Computer Vision/Machine Learning",
+  "token": "manomotion"
+ },
+ "teamtailor:payplug": {
+  "added": "2026-11-17",
+  "ats": "teamtailor",
+  "company": "PAYPLUG",
+  "fails": 0,
+  "first_role": "(Stage) Data AI Engineer",
+  "token": "payplug"
+ },
+ "teamtailor:quantumsurgical": {
+  "added": "2026-11-20",
+  "ats": "teamtailor",
+  "company": "Quantum Surgical",
+  "fails": 0,
+  "first_role": "Data Scientist Intern H/F/X",
+  "token": "quantumsurgical"
+ },
+ "teamtailor:vuonogroup": {
+  "added": "2026-11-13",
+  "ats": "teamtailor",
+  "company": "Vuono Group",
+  "fails": 0,
+  "first_role": "Associate Software Engineer (entry-level)",
+  "token": "vuonogroup"
+ },
+ "teamtailor:wiremind-1714146283": {
+  "added": "2026-11-18",
+  "ats": "teamtailor",
+  "company": "Wiremind",
+  "fails": 0,
+  "first_role": "Data Scientist (H/F) - Stage - Paris",
+  "token": "wiremind-1714146283"
+ }
+}
