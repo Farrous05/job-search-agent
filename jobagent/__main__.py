@@ -106,6 +106,7 @@ def cmd_run(args) -> int:
     data = ROOT / "data"
     data.mkdir(exist_ok=True)
     store = SeenStore(ROOT / "seen_jobs.json")
+    tracker.sync_and_save(store)
 
     n_disc = len(pipeline.load_discovered(ROOT))
     print(f"Fetching {len(companies.get('board', []))} boards + {n_disc} found automatically...")
@@ -131,6 +132,9 @@ def cmd_run(args) -> int:
     kept, rows_all, excluded = pipeline.evaluate_all(jobs, cfg, store, known)
     rd = pipeline.run_dir(data, run_date)
     pipeline.save_run(rd, kept, rows_all, excluded, bad)
+    carried = pipeline.carry_imports(data, rd, cfg, store, known, companies)
+    if carried:
+        print(f"  {carried} web/LinkedIn finds from the last 14 days carried into this run")
     cand = kept
     seen_n = sum(1 for c in kept if c.get("seen"))
     print(f"  {len(kept) - seen_n} new matching roles + {seen_n} shown before (all written to "
@@ -250,6 +254,7 @@ def cmd_audit(args) -> int:
 
 def cmd_reminders(_args) -> int:
     store = SeenStore(ROOT / "seen_jobs.json")
+    tracker.sync_and_save(store)
     lines = tracker.reminders(store)
     print("\n".join(lines) if lines else "No reminders: nothing closing soon, no follow-ups due.")
     return 0

@@ -17,7 +17,7 @@ import threading
 import urllib.parse
 from pathlib import Path
 
-from . import calendar_ics, cvtools, gitsave, pipeline, prep, report, tracker
+from . import calendar_ics, cvtools, gitsave, logos, pipeline, prep, report, tracker
 from .store import SeenStore
 
 # files the page may serve: CV PDFs and application drafts, nothing else on the disk
@@ -130,14 +130,25 @@ def make_handler(root: Path, token: str | None, saver: _Saver | None):
             if path == "/cv/diff":
                 return self._send(200, cvtools.changes_text(root) or "No changes.", "text/plain; charset=utf-8", extra)
             if path == "/all":
-                return self._send(200, report.all_matches_html(pipeline.latest_run(root / "data"), store.statuses(),
+                return self._send(200, report.all_matches_html(pipeline.latest_run(root / "data", "matches.json"), store.statuses(),
                                                                reminders=rem,
-                                                               applied_companies=store.applied_companies()), headers=extra)
+                                                               applied_companies=store.applied_companies(),
+                                                               letters=prep.apply_states(root)), headers=extra)
             if path == "/applied":
                 cal = f"webcal://{self.headers.get('Host') or '127.0.0.1:8765'}/calendar.ics" + (f"?k={token}" if token else "")
                 return self._send(200, report.applications_html(store.data["jobs"], reminders=rem,
-                                                                preps=prep_states(root), calendar_url=cal),
+                                                                preps=prep_states(root), calendar_url=cal,
+                                                                letters=prep.apply_states(root)),
                                   headers=extra)
+            if path == "/logo":   # company logo, fetched once and cached in data/logos/
+                f = logos.logo(root, qs.get("c", [""])[0][:120], qs.get("u", [""])[0][:500])
+                if not f:
+                    return self._send(404, "", "text/plain; charset=utf-8", {"Cache-Control": "max-age=86400"})
+                return self._send(200, f.read_bytes(), "image/png", {**extra, "Cache-Control": "max-age=604800"})
+            if path == "/api/apply_states":   # polled by the page while a cover letter is being written
+                st = {jid: {"queued": s == "queued", "html": report._letter_inner(s)}
+                      for jid, s in prep.apply_states(root).items()}
+                return self._send(200, json.dumps(st), "application/json", extra)
             if path == "/calendar.ics":
                 return self._send(200, calendar_ics.ics(root), "text/calendar; charset=utf-8",
                                   {**extra, "Content-Disposition": 'inline; filename="job-deadlines.ics"'})
@@ -157,7 +168,8 @@ def make_handler(root: Path, token: str | None, saver: _Saver | None):
                 if md is None:
                     return self._send(404, "Not found")
                 return self._send(200, report.write_html(md, root / "data", None, fs, store.statuses(),
-                                                         interactive=True, reminders=rem), headers=extra)
+                                                         interactive=True, reminders=rem,
+                                                         letters=prep.apply_states(root)), headers=extra)
             return self._send(404, "Not found")
 
         def do_POST(self):
@@ -170,11 +182,12 @@ def make_handler(root: Path, token: str | None, saver: _Saver | None):
                       "/api/cv/build": cvtools.build_pdfs}[u.path]
                 with lock:
                     return self._send(200, fn(root), "text/plain; charset=utf-8")
-            if u.path == "/api/prep":
+            if u.path in ("/api/prep", "/api/apply"):
                 try:
                     body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), 10_000)) or b"{}")
                     prep.enqueue(root, str(body["id"]), str(body.get("company", ""))[:200],
-                                 str(body.get("title", ""))[:300], str(body.get("url", ""))[:1000])
+                                 str(body.get("title", ""))[:300], str(body.get("url", ""))[:1000],
+                                 kind="apply" if u.path == "/api/apply" else "prep")
                 except (KeyError, ValueError, json.JSONDecodeError):
                     return self._send(400, "Bad request", "text/plain; charset=utf-8")
                 return self._send(200, '{"ok": true}', "application/json")

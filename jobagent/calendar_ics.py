@@ -28,7 +28,7 @@ def events(root: Path, min_fit: int = 4) -> list[dict]:
             out[jid] = {"id": jid, "company": j.get("company", ""), "title": j.get("title", ""),
                         "url": j.get("url", ""), "date": d, "why": "you marked it Interested",
                         "fit": j.get("fit")}
-    rd = pipeline.latest_run(root / "data")
+    rd = pipeline.latest_run(root / "data", "matches.json")
     if rd and (rd / "matches.json").exists():
         for m in json.loads((rd / "matches.json").read_text()).get("matches", []):
             sid = m.get("source_id", "")

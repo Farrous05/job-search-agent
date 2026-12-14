@@ -50,6 +50,8 @@ Ask for the path to their CV.
 ## 3. Write the profile
 - `[roles].families`: one entry per target role type with a title regex (case-insensitive) and a weight
   (their top priority 10, others 6–8). Test each pattern against 3–4 realistic titles before saving.
+  If they work in languages other than English, add that language's title words to each pattern (the example
+  has French: `ingénieur`, `développeur`, `IA`) and its senior/manager words to `exclude_title_words`.
 - `[roles].cv_keywords`: 15–40 lower-case skills and tools taken from THEIR CV only.
 - `[filters].exclude_title_words`: start from the example; drop words that are actually their target
   (e.g. keep "manager" if they want manager roles; remove "consultant" if they want consulting).

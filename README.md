@@ -1,9 +1,18 @@
 # job-agent
 
-**New here? Read [HOW_TO_USE.md](HOW_TO_USE.md).** Set up once with `scripts/install_mac.sh`: a daily run, a Telegram bot (your phone remote) and an always-on job page. Your jobs are in `shortlist/LATEST.html` (open it in a browser).
+A job-search agent that runs on your Mac with [Claude Code](https://claude.com/claude-code). Every day it reads
+~16,000 postings from company job boards and aggregators, filters them by your level, regions and visa
+situation, has Claude score **every** remaining role 1–5 against your CV, and sends the best ones to your phone.
+It drafts cover letters, form answers, tailored CVs, interview prep and outreach. **It never applies or sends
+anything by itself:** you review and submit.
 
-A local job-search agent for any field and level. `/onboard` in Claude Code interviews you and writes your
-profile (`config/profile.toml`: target roles, regions, work rights, companies) and your CV (`cv/cv.tex`).
+Works for any field and level: `/onboard` interviews you and writes your profile and CV.
+
+**Get started:** one command on a Mac, see **[HOW_TO_USE.md](HOW_TO_USE.md)**.
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Farrous05/job-search-agent/main/scripts/setup_mac.sh)
+```
 
 **How it works**
 1. `python3 -m jobagent run --dry-run` fetches ~16,000 jobs: company boards (Greenhouse, Lever, Ashby, Workday,
@@ -38,8 +47,7 @@ scripts/                 build_cv.sh, run_scheduled.sh, launchd plist
 
 ## Setup
 Step by step, from a fresh Mac: **[HOW_TO_USE.md → Set up once](HOW_TO_USE.md#set-up-once-about-30-minutes-most-of-it-downloads)**.
-In short: Homebrew → `brew install python git gh poppler` + MacTeX → `gh auth login` → Claude Code → clone into your own private repo →
-`/onboard` → `notify-setup --telegram` → `scripts/install_mac.sh`.
+In short: `scripts/setup_mac.sh` (tools + your private copy) → `/onboard` → `notify-setup --telegram` → `scripts/install_mac.sh`.
 
 ## Running it
 - **Full agent run** (interactive, about 10–20 min):
@@ -75,3 +83,6 @@ Outreach is **never** scheduled: LinkedIn browsing stays interactive and supervi
   max years, company tiers, shortlist size. Easiest: run `/onboard` again.
 - `config/companies.toml`: add boards (`[[board]]`) or web-checked companies (`[[watch]]`).
 - Mark a job `"status": "applied"` or `"dismissed"` in `seen_jobs.json` to keep your own record.
+
+## License
+MIT, see [LICENSE](LICENSE).

@@ -201,9 +201,32 @@ class FilterTests(unittest.TestCase):
         b = filters.evaluate(job("Graduate Data Scientist", "python", "London", company="Pharma Ltd"), CFG).score
         self.assertGreater(a, b)
 
+    def test_french_titles(self):
+        for t in ["Ingénieur IA (H/F)", "Développeur Python (F/H)", "Data Scientist Junior - CDI",
+                  "Ingénieur(e) Développeur(rice) Intégrateur(trice)", "Ingénieur Intelligence Artificielle Générative"]:
+            self.assertTrue(filters.evaluate(job(t, loc="Paris, France"), CFG).keep, t)
+        for t in ["Ingénieur IA Confirmé (H/F)", "Responsable Data & IA", "Chef de projet IA", "Architecte IA",
+                  "Ingénieur Mécanique (H/F)"]:
+            self.assertFalse(filters.evaluate(job(t, loc="Paris, France"), CFG).keep, t)
+        a = filters.evaluate(job("Ingénieur IA jeune diplômé (H/F)", loc="Paris"), CFG).score
+        b = filters.evaluate(job("Ingénieur IA (H/F)", loc="Paris"), CFG).score
+        self.assertGreater(a, b)                       # "jeune diplômé" counts as entry-level
+
     def test_years_parser(self):
         self.assertEqual(filters.years_required("at least 5 years of relevant experience"), 5)
         self.assertIsNone(filters.years_required("a 2027 start, 12-month programme"))
+
+
+class DatedReminderTests(unittest.TestCase):
+    def test_window(self):
+        from datetime import date
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "r.toml"
+            p.write_text('[[reminder]]\nfrom = "2027-03-01"\nuntil = "2027-03-14"\ntext = "French wave"\n')
+            self.assertEqual(tracker.dated_reminders(p, date(2027, 2, 28)), [])
+            self.assertEqual(tracker.dated_reminders(p, date(2027, 3, 14)), ["Reminder: French wave"])
+            self.assertEqual(tracker.dated_reminders(p, date(2027, 3, 15)), [])
+            self.assertEqual(tracker.dated_reminders(Path(d) / "missing.toml"), [])
 
 
 class SourceTests(unittest.TestCase):
@@ -302,7 +325,7 @@ class StoreTests(unittest.TestCase):
             self.assertEqual(report.write_html(md, data, out, [md]), 1)
             page = out.read_text()
             self.assertIn('href="https://u"', page)
-            self.assertIn("4/5 fit", page)
+            self.assertIn('class="fitm f4"', page)
             self.assertIn("About the role: build ML models", page)
 
     def test_status_tracking(self):
@@ -315,8 +338,8 @@ class StoreTests(unittest.TestCase):
             self.assertEqual(st2.statuses()["gh:a:1"], "applied")
             self.assertEqual(st2.applied_companies(), {"Acme"})
             page = report.applications_html(st2.data["jobs"])
-            self.assertIn("Applied, waiting (1)", page)
-            self.assertIn("Interested, not applied yet (1)", page)
+            self.assertRegex(page, r'data-stage="applied"><h3>Applied <span class="n">1</span>')
+            self.assertRegex(page, r'data-stage="interested"><h3>Interested <span class="n">1</span>')
             with self.assertRaises(ValueError):
                 st2.set_status("gh:a:1", "hacked")
 
@@ -369,6 +392,21 @@ class PipelineTests(unittest.TestCase):
             out.write_text("\n".join(json.dumps({"id": i, "fit": fit_of(int(i.split(":")[1])), "reason": "r"})
                                       for i in ids))
         return files
+
+    def test_web_finds_survive_refetch(self):
+        imp = self.rd / "imported"
+        imp.mkdir()
+        (imp / "web.json").write_text(json.dumps([{"company": "WebCo", "title": "Graduate ML Engineer",
+                                                    "location": "London", "url": "https://x/1",
+                                                    "description": "PyTorch LLM python " * 5}]))
+        has = lambda rd: any(c["company"] == "WebCo" for c in pipeline.load_candidates(rd))
+        for rd in (self.rd, pipeline.run_dir(self.data, "2026-11-04")):      # same-day refetch, next day
+            pipeline.save_run(rd, [], [], {}, [])
+            self.assertEqual(pipeline.carry_imports(self.data, rd, CFG, self.store, set()), 1)
+            self.assertTrue(has(rd))
+        far = pipeline.run_dir(self.data, "2026-12-01")                         # older than 14 days: dropped
+        pipeline.save_run(far, [], [], {}, [])
+        self.assertEqual(pipeline.carry_imports(self.data, far, CFG, self.store, set()), 0)
 
     def test_all_kept_roles_are_candidates(self):
         self.assertEqual(len(pipeline.load_candidates(self.rd)), 30)          # not capped at a top N
@@ -831,6 +869,30 @@ class PrepTests(unittest.TestCase):
             self.assertIn("<b>Point</b>", html_)
             self.assertNotIn("job: gh:1", html_)
 
+    def test_apply_queue_and_letter_links(self):
+        from jobagent import prep
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.assertTrue(prep.enqueue(root, "gh:1", "Mistral AI", "ML Eng"))                 # prep
+            self.assertTrue(prep.enqueue(root, "gh:1", "Mistral AI", "ML Eng", kind="apply"))   # separate kind
+            self.assertFalse(prep.enqueue(root, "gh:1", "Mistral AI", "ML Eng", kind="apply"))
+            self.assertEqual(prep.apply_states(root), {"gh:1": "queued"})
+            self.assertEqual(prep.pop(root, "apply")["kind"], "apply")
+            self.assertEqual(prep.pop(root)["id"], "gh:1")                                     # prep still there
+            a = root / "applications" / "mistral-ai-ml-eng"
+            a.mkdir(parents=True)
+            (root / "cv" / "build").mkdir(parents=True)
+            (root / "cv" / "build" / "mistral-ai-ml-eng.pdf").write_bytes(b"%PDF")
+            (a / "cover_letter.pdf").write_bytes(b"%PDF")
+            (a / "checklist.md").write_text("<!-- job: gh:1 -->\n- CV: `cv/build/mistral-ai-ml-eng.pdf`\n")
+            st = prep.apply_states(root)["gh:1"]
+            self.assertEqual(st["cv"], "cv/build/mistral-ai-ml-eng.pdf")
+            self.assertFalse(prep.enqueue(root, "gh:1", "Mistral AI", "ML Eng", kind="apply"))  # already drafted
+            bit = report._letter_bit(st)
+            self.assertIn("cover_letter.pdf", bit)
+            self.assertIn("mistral-ai-ml-eng.pdf", bit)
+            self.assertIn('class="st letter"', report._letter_bit(None))
+
     def test_server_queues_prep_and_serves_calendar(self):
         import http.client
         import threading
@@ -969,3 +1031,49 @@ class OutreachLinkedInTests(unittest.TestCase):
             self.assertIn("LinkedIn only", outreach.preview(i))
             self.assertIn("send it yourself", outreach.send(root, i["id"], {}))
             self.assertIn("Marked as sent", outreach.mark_sent(root, i["id"]))
+
+
+class ApplyQueueTests(unittest.TestCase):
+    def test_running_job_stays_queued_until_done(self):
+        from jobagent import prep
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            self.assertTrue(prep.enqueue(root, "j1", "Co", "ML", kind="apply"))
+            self.assertEqual(prep.pop(root, "apply")["id"], "j1")
+            self.assertEqual(prep.apply_states(root), {"j1": "queued"})     # page still shows "being written"
+            self.assertIsNone(prep.pop(root, "apply"))                      # not taken twice
+            self.assertFalse(prep.enqueue(root, "j1", "Co", "ML", kind="apply"))  # no duplicate on re-click
+            prep.done(root, "j1", "apply")
+            self.assertEqual(prep.apply_states(root), {})
+
+
+class SheetSyncTests(unittest.TestCase):
+    def test_status_only_moves_forward(self):
+        from unittest import mock
+        from jobagent import tracker
+        from jobagent.store import SeenStore
+        store = SeenStore(Path("/nonexistent/seen.json"))
+        store.set_status("a", "applied", "Jane Street", "Quant Researcher")
+        store.set_status("b", "offer", "Acme", "ML Engineer")
+        rows = [{"A": "Jane Street", "B": "Quantitative Researcher", "C": "46267", "E": "46304.0", "F": "Rejected"},
+                {"A": "Acme", "B": "ML Engineer", "F": "No reply yet"},
+                {"A": "Newco", "B": "Data Scientist", "C": "2026-12-01", "F": "No reply yet"}]
+        with mock.patch.object(tracker, "read_sheet", return_value=rows):
+            self.assertEqual(tracker.sync_sheet(store), 2)
+            self.assertEqual(tracker.sync_sheet(store), 0)                 # running twice changes nothing
+        jobs = store.data["jobs"]
+        self.assertEqual((jobs["a"]["status"], jobs["b"]["status"]), ("rejected", "offer"))
+        self.assertEqual(len(jobs), 3)
+
+
+class LogoTests(unittest.TestCase):
+    def test_logo_rules(self):
+        from jobagent import logos
+        self.assertEqual(logos.norm("Hermès S.A."), logos.norm("hermes"))                 # accents and suffixes
+        self.assertEqual(logos.norm("Imc"), "imc")
+        png = b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + (180).to_bytes(4, "big") + b"\x00" * 8
+        self.assertEqual(logos.png_width(png), 180)
+        self.assertEqual(logos.png_width(b"<html>"), 0)
+        for url in ("https://job-boards.greenhouse.io/x/1", "https://jobs.lever.co/x/1", "http://localhost:8765/",
+                    "http://192.168.1.1/x", "file:///etc/passwd", ""):
+            self.assertIsNone(logos.site_of(url), url)                                       # never a job board or LAN

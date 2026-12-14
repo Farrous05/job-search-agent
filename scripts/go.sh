@@ -21,6 +21,10 @@ case "${1:-}" in
     JOBAGENT_MODE=claude JOBAGENT_TRIGGER="findjobs auto" bash scripts/run_scheduled.sh
     echo "Done. Open the jobs:  findjobs page"
     exit 0 ;;
+  update)   # get fixes and new features from the public project (your profile, CV and jobs are untouched)
+    git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/Farrous05/job-search-agent.git
+    git pull --no-rebase --no-edit upstream main && python3 -m unittest discover -q tests && git push -q && echo "Up to date."
+    exit 0 ;;
   log)   tail -f "data/logs/$(date +%F).log"; exit 0 ;;
   outreach)   # email outreach: find contacts + drafts (if none waiting), then review; sends only what you confirm
     case "${2:-}" in
@@ -42,6 +46,7 @@ findjobs               full search with Claude on screen (you watch), then opens
 findjobs auto          full search by itself, no questions (same as the daily run); summary on Telegram
 findjobs page          open the job page (all jobs, filters, your applications, CV)
 findjobs log           follow today's run log
+findjobs update        get the latest fixes and features from the public project
 findjobs apply <co>    draft a cover letter + answers       findjobs prep <co>   interview prep pack
 findjobs outreach      find contacts + draft emails, then review: each is sent only when you press s
 findjobs outreach setup   connect your Gmail (once)          findjobs outreach list   what was sent

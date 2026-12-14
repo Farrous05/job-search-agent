@@ -11,7 +11,7 @@ from .sources import Job
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
           "october", "november", "december"]
 BASE_ENTRY_WORDS = (r"graduate|new grad|grads?\b|entry|junior|campus|early career|university|class of|"
-                    r"associate programme|graduate programme")
+                    r"associate programme|graduate programme|jeune dipl[ôo]m|d[ée]butant|premier emploi")
 INTERN_WORDS = (r"\bintern(ship)?\b|placement|industrial year|co-?op\b|working student|werkstudent|praktikant|"
                 r"praktikum|stagiaire|\bstage\b|alternan|tirocinio|prácticas|becario")
 

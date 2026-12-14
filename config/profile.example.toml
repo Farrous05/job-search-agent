@@ -32,11 +32,11 @@ notes = "Student visa now; UK Graduate visa after graduating. EU citizen."
 [roles]
 # Role families matched on the job TITLE (regex, case-insensitive) with a weight for ranking.
 families = [
-  { name = "ml", weight = 10, pattern = 'machine learning|\bml\b|deep learning|\bmle\b|research engineer|applied scientist|nlp|computer vision' },
-  { name = "ai", weight = 10, pattern = '\bai\b|artificial intelligence|llm|genai|generative' },
+  { name = "ml", weight = 10, pattern = 'machine learning|\bml\b|deep learning|\bmle\b|research engineer|applied scientist|nlp|computer vision|apprentissage automatique|vision par ordinateur' },
+  { name = "ai", weight = 10, pattern = '\bai\b|artificial intelligence|llm|genai|generative|\bia\b|intelligence artificielle|g[ée]n[ée]rative' },
   { name = "quant", weight = 8, pattern = '\bquant(itative)?\b(?! surveyor)|algorithm(ic)? develop|\bresearch(er)?\b' },
-  { name = "data_science", weight = 8, pattern = 'data scien|data analyst|analytics|statistic' },
-  { name = "software", weight = 6, pattern = 'software|developer|\bswe\b|back[- ]?end|front[- ]?end|full[- ]?stack|platform engineer|data engineer|devops|(c\+\+|java|python|rust|go|cloud) engineer|graduate engineer' },
+  { name = "data_science", weight = 8, pattern = 'data scien|data analyst|analytics|statistic|scientifique des donn|analyste (de |des )?donn' },
+  { name = "software", weight = 6, pattern = 'software|developer|\bswe\b|back[- ]?end|front[- ]?end|full[- ]?stack|platform engineer|data engineer|devops|(c\+\+|java|python|rust|go|cloud) engineer|graduate engineer|d[ée]veloppeu[rs]|ing[ée]nieur(e)? (logiciel|d[ée]veloppement|backend|full[- ]?stack|donn[ée]es|data|cloud|devops|python|r&d)|ing[ée]nieur(e)? .{0,30}d[ée]veloppement logiciel' },
 ]
 # Skills from YOUR CV (lower-case). Matched in job descriptions to rank fit and explain it.
 cv_keywords = ["python", "pytorch", "sql", "machine learning", "deep learning", "statistics", "docker", "aws"]
@@ -45,7 +45,10 @@ cv_keywords = ["python", "pytorch", "sql", "machine learning", "deep learning", 
 exclude_title_words = ["senior", "sr.", "sr ", "lead", "staff", "principal", "manager", "director", "head of",
                        "vp", "vice president", "architect", "mid-level", "experienced", "sales", "recruiter",
                        "consultant", "apprentice", "insight", "open day", "spring week", "surveyor",
-                       "civil engineer", "structural engineer", "mechanical engineer", "electrical engineer"]
+                       "civil engineer", "structural engineer", "mechanical engineer", "electrical engineer",
+                       # French senior / management titles (drop these if you don't search in French)
+                       "sénior", "confirmé", "confirmée", "expérimenté", "expérimentée", "responsable", "chef de",
+                       "directeur", "directrice", "expert", "experte", "architecte", "mécanique"]
 max_years_experience = 2                # "3+ years" and "2-3 years" removed; "1-3 years" kept
 phd = "exclude_phd_only"                # exclude_phd_only | keep_all
 allow_internships = true

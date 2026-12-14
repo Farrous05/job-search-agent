@@ -50,7 +50,7 @@ EOF
   if [ "$keep" = "true" ]; then
     printf '  <key>RunAtLoad</key><true/>\n  <key>KeepAlive</key><true/>\n' >> "$AGENTS/$label.plist"
   else
-    printf '  <key>StartCalendarInterval</key>\n  <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>40</integer></dict>\n' >> "$AGENTS/$label.plist"
+    printf '  <key>StartCalendarInterval</key>\n  <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>0</integer></dict>\n' >> "$AGENTS/$label.plist"
   fi
   printf '</dict>\n</plist>\n' >> "$AGENTS/$label.plist"
   launchctl unload "$AGENTS/$label.plist" 2>/dev/null

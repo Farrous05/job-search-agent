@@ -7,6 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/TeX/texbin:$HOME/.local/bin:$PATH"
 mkdir -p data/logs
+# API keys for scheduled runs (launchd does not read ~/.zshrc)
+if [ -f ~/.jobagent.env ]; then . ~/.jobagent.env; fi
 # only one run at a time (the 08:40 run and a /run from your phone could overlap)
 if ! mkdir data/run.lock 2>/dev/null; then
   if [ -n "$(find data/run.lock -maxdepth 0 -mmin -180 2>/dev/null)" ]; then
@@ -19,6 +21,13 @@ log="data/logs/$(date +%F).log"
 [ "${JOBAGENT_TRIGGER:-}" = "com.jobagent" ] && JOBAGENT_TRIGGER="the daily 08:40 schedule"
 {
   echo "=== $(date) mode=${JOBAGENT_MODE:-script} started by: ${JOBAGENT_TRIGGER:-hand}"
+  # launchd often fires during a few-second sleep wake-up with no network: stay awake, then wait for it
+  command -v caffeinate >/dev/null && caffeinate -i -s -w $$ &
+  # ponytail: gives up after ~1 h (under the 3 h stale-lock limit); on battery with the lid shut macOS may still sleep
+  for _ in $(seq 240); do
+    curl -s -m 5 -o /dev/null https://api.anthropic.com && break
+    sleep 10
+  done
   if [ "${JOBAGENT_MODE:-script}" = "claude" ]; then
     # strip the --- front matter (awk: works the same on macOS and Linux)
     prompt="$(awk 'n>=2 {print; next} /^---$/ {n++}' .claude/commands/job-run.md)"

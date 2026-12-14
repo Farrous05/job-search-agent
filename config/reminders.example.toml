@@ -1,0 +1,7 @@
+# Your own dated reminders. Copy to config/reminders.toml. Each shows in `jobagent reminders` and the daily
+# Telegram summary every day from `from` to `until` (YYYY-MM-DD; `until` defaults to `from`).
+
+[[reminder]]
+from = "2027-03-01"
+until = "2027-03-14"
+text = "Graduate hiring wave starts: run the search daily and apply within a few days of each posting."

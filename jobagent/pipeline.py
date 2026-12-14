@@ -29,8 +29,9 @@ def run_dir(data: Path, run_date: str | None = None) -> Path:
     return d
 
 
-def latest_run(data: Path) -> Path | None:
-    runs = sorted(p for p in (data / "runs").glob("*") if (p / "candidates.json").exists()) \
+def latest_run(data: Path, need: str = "candidates.json") -> Path | None:
+    """Newest run holding `need`; pass "matches.json" for the newest run Claude actually scored."""
+    runs = sorted(p for p in (data / "runs").glob("*") if (p / need).exists()) \
         if (data / "runs").exists() else []
     return runs[-1] if runs else None
 
@@ -152,6 +153,30 @@ def import_jobs(items: list[dict], cfg: dict, store: SeenStore, known: set[str],
     return {"received": len(items), "added": len(added), "excluded": excluded}
 
 
+def carry_imports(data: Path, rd: Path, cfg: dict, store: SeenStore, known: set[str],
+                  companies: dict | None = None, days: int = 14) -> int:
+    """A fetch rewrites candidates.json, so re-add web/LinkedIn finds from the last `days` days of runs
+    (today's included). Scores are cached, so this costs nothing to re-score.
+    ponytail: no check that old finds are still open; they age out after `days`."""
+    from datetime import date, timedelta
+    try:
+        cutoff = (date.fromisoformat(rd.name[:10]) - timedelta(days=days)).isoformat()
+    except ValueError:
+        return 0
+    added = 0
+    for f in sorted((data / "runs").glob("*/imported/*.json")):
+        if not (cutoff <= f.parent.parent.name[:10] <= rd.name[:10]):
+            continue
+        try:
+            items = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(items, dict):
+            items = items.get("jobs", [])
+        added += import_jobs(items, cfg, store, known, rd, companies)["added"]
+    return added
+
+
 # --------------------------------------------------------------------------- scoring batches
 SCORE_CACHE = "score_cache.json"
 
@@ -181,7 +206,9 @@ Fit scale (be strict; across a batch most roles should be 2 or 3):
 2 = weak: wrong level, mostly unrelated work, internship timing clash, language I don't speak.
 1 = not suitable (wrong country, senior, unrelated).
 Judge from the description, not just the title. If the description is boilerplate only, say so in
-`concerns` and don't go above 3. Use only facts from the posting and the CV. Never invent a deadline.
+`concerns` and don't go above 3.
+Internships: unless the posting states dates that clearly fit around my MSc, fit is 2 at most.
+Use only facts from the posting and the CV. Never invent a deadline.
 
 """
 

@@ -212,7 +212,7 @@ verified = true
 
 [[board]]
 company = "GetYourGuide"
-ats = "greenhouse"
+ats = "ashby"
 token = "getyourguide"
 verified = true
 
@@ -343,7 +343,7 @@ query = "Two Sigma campus hire London 2027"
 
 [[watch]]
 company = "Squarepoint"
-url = "https://www.squarepoint-capital.com/careers"
+url = "https://www.squarepoint-capital.com/open-opportunities"
 query = "Squarepoint graduate 2027 London"
 
 [[watch]]

@@ -135,7 +135,7 @@ class Bot:
         return out[:n]
 
     def best_unmarked(self, n: int = 8, min_fit: int = 4) -> list[dict]:
-        rd = pipeline.latest_run(self.root / "data")
+        rd = pipeline.latest_run(self.root / "data", "matches.json")
         if rd is None or not (rd / "matches.json").exists():
             return []
         st = SeenStore(self.root / "seen_jobs.json").statuses()
@@ -271,7 +271,7 @@ class Bot:
         if hits and hits[0][0] < 9:
             _, jid, j = hits[0]
             return {"id": jid, "company": j.get("company", ""), "title": j.get("title", ""), "url": j.get("url", "")}
-        rd = pipeline.latest_run(self.root / "data")
+        rd = pipeline.latest_run(self.root / "data", "matches.json")
         if rd and (rd / "matches.json").exists():
             for m in json.loads((rd / "matches.json").read_text()).get("matches", []):
                 if q in f"{m.get('company', '')} {m.get('title', '')}".lower():
@@ -371,7 +371,9 @@ class Bot:
         start = time.time()
         out = self._claude(prompt, ["Read", "Glob", "Grep", "WebFetch", "WebSearch", "Bash(python3 -m jobagent:*)",
                                     "Bash(scripts/build_letter.sh:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(ls:*)",
-                                    "Bash(cat:*)", "Edit(applications/**)"], timeout=1800)
+                                    "Bash(cat:*)", "Edit(applications/**)", "Write(applications/**)",
+                                    "Bash(scripts/build_cv.sh:*)", "Write(cv/tailored/**)", "Edit(cv/tailored/**)"],
+                           timeout=1800)
         new = [a for a in cvtools.applications(self.root) if a["dir"].stat().st_mtime >= start - 5]
         if new:
             self.send_application(new[0])
@@ -399,12 +401,25 @@ class Bot:
             save(self.root, f"Interview prep: {f.parent.name}")
         self.text("<b>Claude:</b>\n" + _html(out[-3000:] or "(no reply)"))
 
+    def _then_done(self, job: dict, kind: str, work) -> None:
+        try:
+            work()
+        finally:
+            prep.done(self.root, job["id"], kind)
+
     def check_prep_queue(self) -> None:
+        if "application" not in self.busy:
+            a = prep.pop(self.root, "apply")
+            if a:
+                self.start_bg("application", lambda: self._then_done(a, "apply", lambda: self.run_apply(
+                    f"{a['company']}: {a['title']} (job id {a['id']}; {a.get('url', '')})")),
+                    f"✍ Writing the cover letter and picking the CV for <b>{_html(a['company'])}: "
+                    f"{_html(a['title'])}</b> (about 10 min). It'll show on the job page too.")
         if "interview prep" in self.busy or not prep.queued(self.root):
             return
         job = prep.pop(self.root)
         if job:
-            self.start_bg("interview prep", lambda: self.run_prep(job),
+            self.start_bg("interview prep", lambda: self._then_done(job, "prep", lambda: self.run_prep(job)),
                           f"🎤 Writing the interview prep for <b>{_html(job['company'])}: {_html(job['title'])}</b> "
                           "(about 10 min).")
 

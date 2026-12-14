@@ -3,67 +3,30 @@
 Your folder is `~/code/job-agent`. Every command below starts there: `cd ~/code/job-agent`.
 
 ## Set up once (about 30 minutes, most of it downloads)
-Do these in order in Terminal on your Mac. Each box is one command: copy it, paste it, press Enter.
+You need a Mac, a GitHub account and a Claude account (Pro or Max).
 
-**1. Homebrew** (installs the other tools). Skip if `brew --version` already works.
+**1. Install everything and make your own private copy.** Open Terminal, paste this, press Enter:
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+bash <(curl -fsSL https://raw.githubusercontent.com/Farrous05/job-search-agent/main/scripts/setup_mac.sh)
 ```
-At the end it prints 2 "Next steps" commands: run them too.
+It installs Homebrew, Python, git, the GitHub CLI, PDF tools, LaTeX (about 5 GB) and Claude Code, asks you to
+log in to GitHub in the browser, then puts the agent in `~/code/job-agent` as **your own private GitHub repo**
+(your CV and applications are saved there, never in the public project) and adds the `findjobs` command.
+It's safe to run again if something fails halfway. It ends with `OK` and the next steps.
+(Prefer doing it by hand? Read [`scripts/setup_mac.sh`](scripts/setup_mac.sh): each block is one step.)
 
-**2. Tools:** Python 3.11+, git, GitHub login, PDF tools.
+**2. Set it up for you** (about 15 minutes). Open a **new** Terminal window, have your CV file ready (PDF,
+Word, LaTeX or text):
 ```bash
-brew install python git gh poppler
+cd ~/code/job-agent && claude
 ```
-**3. LaTeX** for the CV and cover-letter PDFs (big download, about 5 GB):
-```bash
-brew install --cask mactex-no-gui
-```
-Then **close Terminal and open a new one** so it finds the new tools.
+Sign in to Claude in the browser the first time, then type `/onboard`. Claude asks about your CV, the jobs you
+want, where you can work, your visa situation, and companies you like. It writes `config/profile.toml` and
+`cv/cv.tex`, then shows you sample jobs to check the filters. Run `/onboard` again any time to change your answers.
 
-**4. Log in to GitHub** (so your results are saved automatically). Choose GitHub.com, HTTPS, "Login with a web browser":
-```bash
-gh auth login
-```
-```bash
-gh auth setup-git
-```
+**Updates:** `findjobs update` pulls fixes and new features from the public project into your copy.
 
-**5. Claude Code**, then sign in with your Claude account (no API key):
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
-```bash
-claude
-```
-Sign in in the browser it opens, then type `/exit`.
-
-**6. Get the agent** and make it **your own private GitHub copy** (your CV and applications get saved there):
-```bash
-mkdir -p ~/code && git clone --single-branch -b claude/generic-onboarding https://github.com/Farrous05/job-agent.git ~/code/job-agent && cd ~/code/job-agent
-```
-```bash
-git branch -m main && git remote remove origin && gh repo create job-agent --private --source . --push
-```
-Check it works (should end with `OK`):
-```bash
-python3 -m unittest discover tests
-```
-
-**6b. Set it up for you** (about 15 minutes). Have your CV file ready (PDF, Word, LaTeX or text):
-```bash
-claude
-```
-Then type `/onboard`. Claude asks about your CV, the jobs you want, where you can work, your visa situation,
-and companies you like. It writes `config/profile.toml` and `cv/cv.tex`, then shows you sample jobs to check
-the filters. Run `/onboard` again any time to change your answers.
-
-**7. The `findjobs` shortcut:**
-```bash
-echo 'alias findjobs="~/code/job-agent/scripts/go.sh"' >> ~/.zshrc && source ~/.zshrc
-```
-
-**8. Telegram bot (your phone remote).**
+**3. Telegram bot (your phone remote).**
 1. On your phone, install Telegram and open a chat with **@BotFather**.
 2. Send `/newbot`, give it any name, then a username ending in `bot` (e.g. `alex_jobs_bot`).
 3. BotFather replies with a token like `123456:ABC-def...`. Open the link to your new bot and send it `hi`.
@@ -73,7 +36,7 @@ echo 'alias findjobs="~/code/job-agent/scripts/go.sh"' >> ~/.zshrc && source ~/.
    ```
    Paste the token when asked. You get a test message on your phone straight away.
 
-**9. Switch on everything that runs by itself:**
+**4. Switch on everything that runs by itself:**
 ```bash
 scripts/install_mac.sh
 ```
@@ -86,13 +49,13 @@ It starts 3 things:
 If macOS asks to allow incoming connections for Python, click **Allow**. On your phone, open the link in Safari,
 then Share → **Add to Home Screen** to get an app icon.
 
-**9b. Email outreach (optional):** connect your Gmail so emails you confirm can be sent:
+**4b. Email outreach (optional):** connect your Gmail so emails you confirm can be sent:
 ```bash
 python3 -m jobagent email-setup
 ```
 It needs a Google **app password** (the command shows where to make one). Saved on this Mac only.
 
-**10. First search:** send `/run` to the bot (about 20–40 min, then the summary arrives), or type `findjobs` on
+**5. First search:** send `/run` to the bot (about 20–40 min, then the summary arrives), or type `findjobs` on
 the Mac to watch it run.
 
 **Check it's all working:** send `/help` to the bot (it replies), open the job page link on your phone, and
@@ -142,12 +105,6 @@ tomorrow at about 08:45 a summary should arrive.
 | `/reminders`, `/stats`, `/help` | deadlines, numbers, the command list |
 
 ## By hand on the Mac (optional)
-
-### Shortcut
-Add a `findjobs` command to your Terminal (not `jobs`: that name is taken by zsh):
-```bash
-echo 'alias findjobs="~/code/job-agent/scripts/go.sh"' >> ~/.zshrc && source ~/.zshrc
-```
 
 **The only command to remember: `findjobs`** (`findjobs help` lists the rest)
 | Type | It does |
